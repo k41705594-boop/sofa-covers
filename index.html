@@ -23,6 +23,8 @@ h3{font-size:21px;margin-bottom:6px}
 form{display:grid;gap:16px;max-width:520px}
 label{display:grid;gap:6px}
 input,select{font:inherit;padding:12px;border:1px solid #26302b66;border-radius:6px;background:#fff;color:inherit;width:100%}
+.sb{display:flex;gap:12px;flex-wrap:wrap}
+footer a{color:inherit;display:inline-block;margin-right:20px;padding:8px 0}
 .b{display:inline-block;font:inherit;background:var(--ink);color:#fff;padding:14px 26px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}
 :focus-visible{outline:3px solid #b5523b;outline-offset:2px}
 footer{padding-top:24px;padding-bottom:40px;font-size:16px}
@@ -34,12 +36,12 @@ footer{padding-top:24px;padding-bottom:40px;font-size:16px}
 <div class="sw" aria-label="Цвет чехла"></div></div>
 <section><h2>Что шьём</h2><div class="g"><div><h3>Прямые диваны</h3><p>Чехол целиком или отдельно на подушки и подлокотники.</p></div><div><h3>Угловые диваны</h3><p>Кроим по секциям, чтобы ткань не съезжала на углу.</p></div><div><h3>Кресла и пуфы</h3><p>Можно в одной ткани с диваном, чтобы собрать комплект.</p></div></div></section>
 <section><h2>Как заказать</h2><div class="g"><div><h3>1. Напишите нам</h3><p>Укажите тип мебели и примерную ширину. Фото поможет.</p></div><div><h3>2. Выберите ткань</h3><p>Подберём цвет и материал, уточним мерки и цену.</p></div><div><h3>3. Получите чехол</h3><p>Сошьём по меркам и подскажем, как его надеть.</p></div></div></section>
-<section id="order"><h2>Заказать чехол</h2><form><label>Ваше имя<input name="n" required autocomplete="name"></label><label>Что нужно закрыть<select name="t"><option>Прямой диван</option><option>Угловой диван</option><option>Кресло или пуф</option></select></label><label>Ширина, см<input name="w" type="number" min="30" max="600" required></label><button class="b">Написать в WhatsApp</button></form></section>
-</main><footer>Чехлы на диваны на заказ</footer>
+<section id="order"><h2>Заказать чехол</h2><form><label>Ваше имя<input name="n" required autocomplete="name"></label><label>Что нужно закрыть<select name="t"><option>Прямой диван</option><option>Угловой диван</option><option>Кресло или пуф</option></select></label><label>Ширина, см<input name="w" type="number" min="30" max="600" required></label><div class="sb"><button class="b" value="wa">Написать в WhatsApp</button><button class="b" value="tg">Написать в Telegram</button></div></form></section>
+</main><footer><p>Чехлы на диваны на заказ</p><a href="tel:+79153417777">+7 915 341-77-77</a><a href="https://wa.me/79153417777">WhatsApp</a><a href="https://t.me/+79153417777">Telegram</a></footer>
 <script>
-const PHONE=''; // номер WhatsApp: только цифры, с кодом страны
+const PHONE='79153417777'; // WhatsApp и Telegram: только цифры, с кодом страны
 const colors=[['Терракота','#b5523b'],['Шалфей','#7f9479'],['Синий','#35506b'],['Песочный','#c9b08a'],['Графит','#4b4f52']];
 let color=colors[0][0];const sw=document.querySelector('.sw');
 colors.forEach(([n,c],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<i style="background:${c}"></i>${n}`;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{color=n;document.documentElement.style.setProperty('--c',c);[...sw.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};sw.append(b)});
-document.querySelector('form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href=`https://wa.me/${PHONE}?text=`+encodeURIComponent(`Здравствуйте! Меня зовут ${d.get('n')}. Нужен чехол: ${d.get('t')}, ширина ${d.get('w')} см, цвет: ${color}.`)};
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);const base=e.submitter?.value==='tg'?`https://t.me/+${PHONE}`:`https://wa.me/${PHONE}`;location.href=base+'?text='+encodeURIComponent(`Здравствуйте! Меня зовут ${d.get('n')}. Нужен чехол: ${d.get('t')}, ширина ${d.get('w')} см, цвет: ${color}.`)};
 </script></body></html>
