@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чехлы на диваны на заказ</title>
+<meta name="description" content="Шьём чехлы на диваны и кресла по вашим размерам.">
+<style>
+:root{--c:#b5523b;--ink:#26302b;--bg:#eef0ea}
+*{box-sizing:border-box;margin:0}
+body{font:18px/1.55 Georgia,serif;color:var(--ink);background:var(--bg)}
+main,footer{max-width:1080px;margin:auto;padding:0 24px}
+.hero{padding-top:56px}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.04;font-weight:400;max-width:13ch;text-wrap:balance}
+h2{font-size:32px;font-weight:400;margin-bottom:24px}
+.hero p{max-width:46ch;margin:20px 0 28px}
+svg{width:100%;display:block;margin-top:20px}
+.f{fill:var(--c);transition:fill .3s}
+.sw{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 72px}
+.sw button{font:inherit;font-size:16px;padding:10px 16px 10px 12px;border:1px solid #26302b44;border-radius:6px;background:#fff;color:inherit;cursor:pointer}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sw i{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:8px;vertical-align:-3px}
+section{padding:56px 0;border-top:1px solid #26302b33}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px}
+h3{font-size:21px;margin-bottom:6px}
+form{display:grid;gap:16px;max-width:520px}
+label{display:grid;gap:6px}
+input,select{font:inherit;padding:12px;border:1px solid #26302b66;border-radius:6px;background:#fff;color:inherit;width:100%}
+.b{display:inline-block;font:inherit;background:var(--ink);color:#fff;padding:14px 26px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid #b5523b;outline-offset:2px}
+footer{padding-top:24px;padding-bottom:40px;font-size:16px}
+</style></head><body><main>
+<div class="hero"><h1>Новый чехол вместо нового дивана</h1>
+<p>Шьём чехлы на диваны и кресла по вашим размерам. Сидят плотно, снимаются и стираются.</p>
+<a class="b" href="#order">Заказать чехол</a>
+<svg viewBox="0 0 1000 380" role="img" aria-label="Диван в чехле выбранного цвета"><ellipse cx="500" cy="352" rx="440" ry="14" fill="#26302b22"/><g fill="#4a3527"><path d="M130 310h26l-6 42h-12zM844 310h26l-8 42h-12z"/></g><g class="f"><rect x="130" y="50" width="740" height="230" rx="36"/><rect x="70" y="130" width="130" height="190" rx="40"/><rect x="800" y="130" width="130" height="190" rx="40"/><rect x="150" y="220" width="700" height="100" rx="14"/></g><g fill="none" stroke="#0003" stroke-width="3"><path d="M500 54v150M200 206h600M500 206v62M200 268h600M200 170v146M800 170v146"/></g><rect x="205" y="208" width="590" height="58" rx="16" fill="#ffffff1c"/></svg>
+<div class="sw" aria-label="Цвет чехла"></div></div>
+<section><h2>Что шьём</h2><div class="g"><div><h3>Прямые диваны</h3><p>Чехол целиком или отдельно на подушки и подлокотники.</p></div><div><h3>Угловые диваны</h3><p>Кроим по секциям, чтобы ткань не съезжала на углу.</p></div><div><h3>Кресла и пуфы</h3><p>Можно в одной ткани с диваном, чтобы собрать комплект.</p></div></div></section>
+<section><h2>Как заказать</h2><div class="g"><div><h3>1. Напишите нам</h3><p>Укажите тип мебели и примерную ширину. Фото поможет.</p></div><div><h3>2. Выберите ткань</h3><p>Подберём цвет и материал, уточним мерки и цену.</p></div><div><h3>3. Получите чехол</h3><p>Сошьём по меркам и подскажем, как его надеть.</p></div></div></section>
+<section id="order"><h2>Заказать чехол</h2><form><label>Ваше имя<input name="n" required autocomplete="name"></label><label>Что нужно закрыть<select name="t"><option>Прямой диван</option><option>Угловой диван</option><option>Кресло или пуф</option></select></label><label>Ширина, см<input name="w" type="number" min="30" max="600" required></label><button class="b">Написать в WhatsApp</button></form></section>
+</main><footer>Чехлы на диваны на заказ</footer>
+<script>
+const PHONE=''; // номер WhatsApp: только цифры, с кодом страны
+const colors=[['Терракота','#b5523b'],['Шалфей','#7f9479'],['Синий','#35506b'],['Песочный','#c9b08a'],['Графит','#4b4f52']];
+let color=colors[0][0];const sw=document.querySelector('.sw');
+colors.forEach(([n,c],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<i style="background:${c}"></i>${n}`;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{color=n;document.documentElement.style.setProperty('--c',c);[...sw.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};sw.append(b)});
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href=`https://wa.me/${PHONE}?text=`+encodeURIComponent(`Здравствуйте! Меня зовут ${d.get('n')}. Нужен чехол: ${d.get('t')}, ширина ${d.get('w')} см, цвет: ${color}.`)};
+</script></body></html>
